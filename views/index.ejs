@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DevOps Feedback Application</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>DevOps Feedback Portal</h1>
+
+        <form action="/submit" method="POST">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <textarea
+                name="message"
+                placeholder="Enter your feedback"
+                required
+            ></textarea>
+
+            <button type="submit">
+                Submit Feedback
+            </button>
+
+        </form>
+
+        <hr>
+
+        <h2>Submitted Messages</h2>
+
+        <% messages.forEach(msg => { %>
+
+            <div class="message-card">
+
+                <h3><%= msg.name %></h3>
+
+                <p><%= msg.message %></p>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</body>
+
+</html>
